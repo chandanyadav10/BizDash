@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  :root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-sidebar: #0b132b;
+    --text-primary: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: rgba(255,255,255,0.06);
+  }
+  html.light-mode {
+    --bg-primary: #f1f5f9;
+    --bg-secondary: #ffffff;
+    --bg-sidebar: #1e293b;
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+    --border: rgba(0,0,0,0.08);
+  }
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    @apply antialiased;
+    transition: background 0.2s, color 0.2s;
+  }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-white/10 rounded-full; }
+}
+
+@layer components {
+  .input-base {
+    @apply w-full px-4 py-2.5 rounded-lg text-sm outline-none transition;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+  html.light-mode .input-base {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #0f172a;
+  }
+  .input-base::placeholder { color: var(--text-muted); }
+  .input-base:focus { @apply ring-1 ring-accent border-accent; }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-accent hover:bg-blue-600 text-white rounded-lg transition font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg transition text-sm;
+    background: rgba(239,68,68,0.1);
+    color: #f87171;
+  }
+  .btn-danger:hover { background: rgba(239,68,68,0.2); }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg transition text-sm font-medium;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-muted);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); color: var(--text-primary); }
+  html.light-mode .btn-ghost { background: #f1f5f9; color: #475569; }
+  html.light-mode .btn-ghost:hover { background: #e2e8f0; color: #1e293b; }
+
+  .card {
+    @apply rounded-xl p-5;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+  }
+  html.light-mode .card { box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+
+  .table-row {
+    @apply transition;
+    border-bottom: 1px solid var(--border);
+  }
+  .table-row:hover { background: rgba(255,255,255,0.02); }
+  html.light-mode .table-row:hover { background: #f8fafc; }
+
+  .th-cell {
+    @apply pb-3 text-xs uppercase tracking-wide;
+    color: var(--text-muted);
+  }
+}
