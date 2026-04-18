@@ -102,9 +102,6 @@ const invoiceSchema = new mongoose.Schema(
 // multi-tenant queries
 invoiceSchema.index({ user: 1, createdAt: -1 });
 
-// invoice lookup
-invoiceSchema.index({ invoiceNumber: 1 });
-
 /* ================= VIRTUAL ================= */
 
 // optional: calculate final amount check
