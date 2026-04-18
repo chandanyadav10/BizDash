@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "/api",
+  baseURL: "https://bizdash-w8z1.onrender.com/api",
   timeout: 15000,
 });
 
